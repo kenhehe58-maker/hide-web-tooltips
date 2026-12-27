@@ -3,6 +3,7 @@
     {
       id: "facebook",
       name: "Facebook",
+      hint: "facebook.com (incl. chat)",
       domains: ["facebook.com", "web.facebook.com"],
       enabled: true,
       selectors: [
@@ -12,6 +13,7 @@
     {
       id: "messenger",
       name: "Messenger",
+      hint: "messenger.com only",
       domains: ["messenger.com"],
       enabled: true,
       selectors: [
@@ -21,6 +23,7 @@
     {
       id: "youtube",
       name: "YouTube",
+      hint: "youtube.com",
       domains: ["youtube.com"],
       enabled: true,
       selectors: [
@@ -40,6 +43,7 @@
     {
       id: "x",
       name: "X / Twitter",
+      hint: "x.com, twitter.com",
       domains: ["x.com", "twitter.com"],
       enabled: true,
       selectors: [
@@ -49,6 +53,7 @@
     {
       id: "discord",
       name: "Discord Web",
+      hint: "discord.com",
       domains: ["discord.com"],
       enabled: true,
       selectors: [

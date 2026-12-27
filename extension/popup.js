@@ -11,7 +11,14 @@
   const addForm = document.getElementById("add-domain-form");
   const domainInput = document.getElementById("domain-input");
   const domainError = document.getElementById("domain-error");
+  const activeTabBar = document.getElementById("active-tab-bar");
+  const tabDot = document.getElementById("tab-dot");
+  const tabHost = document.getElementById("tab-host");
+  const tabState = document.getElementById("tab-state");
+  const reloadTabBtn = document.getElementById("reload-tab-btn");
+  const footerNote = document.getElementById("footer-note");
 
+  let activeTab = null;
   let state = {
     masterEnabled: true,
     sites: { ...rules.DEFAULT_SETTINGS.sites },
@@ -28,8 +35,17 @@
     domainError.hidden = false;
   }
 
-  function saveState() {
-    chrome.storage.sync.set(state);
+  function saveState(markNeedsReload = true) {
+    chrome.storage.sync.set(state, () => {
+      if (chrome.runtime && chrome.runtime.lastError) {
+        footerNote.textContent = "Could not save settings";
+        return;
+      }
+      if (markNeedsReload && activeTab) {
+        reloadTabBtn.classList.add("needs-reload");
+        footerNote.textContent = "Reload tab if already open";
+      }
+    });
   }
 
   function countActive() {
@@ -49,12 +65,28 @@
 
     if (!state.masterEnabled) {
       statusText.textContent = "Paused on all sites";
+    } else {
+      const active = countActive();
+      statusText.textContent =
+        active === 1 ? "1 site active" : `${active} sites active`;
+    }
+
+    updateActiveTabBar();
+  }
+
+  function updateActiveTabBar() {
+    if (!activeTab || !activeTab.hostname) {
+      activeTabBar.hidden = true;
       return;
     }
 
-    const active = countActive();
-    statusText.textContent =
-      active === 1 ? "1 site active" : `${active} sites active`;
+    activeTabBar.hidden = false;
+    tabHost.textContent = activeTab.hostname;
+
+    const selectors = rules.getSelectorsForHost(activeTab.hostname, state);
+    const isActive = selectors.length > 0;
+    tabDot.classList.toggle("active", isActive);
+    tabState.textContent = isActive ? "Active" : "Off";
   }
 
   function createSwitch(checked, ariaLabel, onChange) {
@@ -88,12 +120,12 @@
       name.className = "row-name";
       name.textContent = site.name;
 
-      const domain = document.createElement("span");
-      domain.className = "row-domain";
-      domain.textContent = site.domains[0];
+      const hint = document.createElement("span");
+      hint.className = "row-hint";
+      hint.textContent = site.hint || site.domains[0];
 
       info.appendChild(name);
-      info.appendChild(domain);
+      info.appendChild(hint);
 
       const isEnabled = state.sites[site.id] !== false;
       const sw = createSwitch(isEnabled, `Toggle ${site.name}`, (val) => {
@@ -115,7 +147,7 @@
     svg.setAttribute("viewBox", "0 0 24 24");
     svg.setAttribute("fill", "none");
     svg.setAttribute("stroke", "currentColor");
-    svg.setAttribute("stroke-width", "1.75");
+    svg.setAttribute("stroke-width", "1.5");
     svg.setAttribute("stroke-linecap", "round");
     svg.setAttribute("stroke-linejoin", "round");
     svg.setAttribute("aria-hidden", "true");
@@ -190,6 +222,14 @@
     });
   }
 
+  reloadTabBtn.addEventListener("click", () => {
+    if (!activeTab || typeof activeTab.id !== "number") return;
+    if (!chrome.tabs || !chrome.tabs.reload) return;
+    chrome.tabs.reload(activeTab.id);
+    reloadTabBtn.classList.remove("needs-reload");
+    footerNote.textContent = "Blocks DOM and title tooltips";
+  });
+
   masterToggle.addEventListener("change", () => {
     state.masterEnabled = masterToggle.checked;
     saveState();
@@ -230,6 +270,23 @@
     if (!domainError.hidden) showError("");
   });
 
+  function loadActiveTab() {
+    if (!chrome.tabs || !chrome.tabs.query) return;
+    chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+      const tab = tabs && tabs[0];
+      if (!tab || !tab.url) return;
+      try {
+        const parsed = new URL(tab.url);
+        if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+          activeTab = { id: tab.id, hostname: parsed.hostname.replace(/^www\./, "") };
+          updateActiveTabBar();
+        }
+      } catch {
+        // Ignore internal browser pages like edge://
+      }
+    });
+  }
+
   chrome.storage.sync.get(rules.DEFAULT_SETTINGS, (items) => {
     state = {
       masterEnabled:
@@ -249,5 +306,6 @@
     renderBuiltInSites();
     renderCustomDomains();
     updateHeader();
+    loadActiveTab();
   });
 })();

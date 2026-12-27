@@ -83,26 +83,38 @@
     (document.head || document.documentElement).appendChild(style);
   }
 
+  function isContextValid() {
+    try {
+      return Boolean(chrome && chrome.runtime && chrome.runtime.id && chrome.storage && chrome.storage.sync);
+    } catch {
+      return false;
+    }
+  }
+
+  function refreshFromStorage() {
+    if (!isContextValid()) return;
+    try {
+      chrome.storage.sync.get(rules.DEFAULT_SETTINGS, (items) => {
+        if (!isContextValid()) return;
+        applySettings(items);
+      });
+    } catch {
+      // Extension was reloaded; tab needs a refresh.
+    }
+  }
+
   function init() {
-    if (!chrome || !chrome.storage || !chrome.storage.sync) return;
-    chrome.storage.sync.get(rules.DEFAULT_SETTINGS, (items) => {
-      applySettings(items);
-    });
+    if (!isContextValid()) return;
+    refreshFromStorage();
 
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", () => {
-        chrome.storage.sync.get(rules.DEFAULT_SETTINGS, (items) => {
-          applySettings(items);
-        });
-      }, { once: true });
+      document.addEventListener("DOMContentLoaded", refreshFromStorage, { once: true });
     }
 
     chrome.storage.onChanged.addListener((changes, areaName) => {
-      if (areaName !== "sync") return;
+      if (areaName !== "sync" || !isContextValid()) return;
       if (changes.masterEnabled || changes.sites || changes.customDomains) {
-        chrome.storage.sync.get(rules.DEFAULT_SETTINGS, (items) => {
-          applySettings(items);
-        });
+        refreshFromStorage();
       }
     });
   }

@@ -11,7 +11,7 @@
     <header class="header">
       <div class="brand">
         <div class="brand-icon" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
             <line x1="4" y1="4" x2="20" y2="20"/>
           </svg>
@@ -21,11 +21,26 @@
           <p class="subtitle" id="status-text">5 sites active</p>
         </div>
       </div>
-      <label class="switch" title="Enable or disable on all sites">
+      <label class="switch" title="Pause or resume on all sites">
         <input type="checkbox" id="master-toggle" aria-label="Enable Hide Web Tooltips on all sites">
         <span class="slider"></span>
       </label>
     </header>
+
+    <section class="tab-bar" id="active-tab-bar" hidden>
+      <div class="tab-info">
+        <span class="status-dot" id="tab-dot" aria-hidden="true"></span>
+        <span class="tab-host" id="tab-host"></span>
+        <span class="tab-state" id="tab-state"></span>
+      </div>
+      <button type="button" class="btn-secondary" id="reload-tab-btn" title="Reload this tab to apply changes">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="23 4 23 10 17 10"/>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+        </svg>
+        <span>Reload</span>
+      </button>
+    </section>
 
     <main class="content" id="controls">
       <section class="section">
@@ -40,21 +55,21 @@
             type="text"
             id="domain-input"
             class="input"
-            placeholder="example.com"
+            placeholder="reddit.com"
             aria-label="Add custom domain"
             spellcheck="false"
           >
-          <button type="submit" class="btn-add" id="add-btn">Add</button>
+          <button type="submit" class="btn-primary" id="add-btn">Add</button>
         </form>
         <p class="error-text" id="domain-error" role="alert" hidden></p>
         <div class="card" id="custom-list" hidden></div>
-        <p class="empty-text" id="custom-empty">No custom domains yet</p>
+        <p class="empty-text" id="custom-empty">No custom domains added</p>
       </section>
     </main>
 
     <footer class="footer">
-      <span>Applies instantly to open tabs</span>
-      <span class="version">v1.0.0</span>
+      <span id="footer-note">Blocks DOM and title tooltips</span>
+      <span class="version">v1.1.0</span>
     </footer>
   </div>
 
