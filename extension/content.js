@@ -1,11 +1,50 @@
 (() => {
   const STYLE_ID = "hide-web-tooltips-style";
+  const TITLE_ATTR = "data-hwt-title";
   const rules = globalThis.HWT_RULES;
   if (!rules) return;
+
+  let nativeTitleBlockerActive = false;
 
   function buildCss(selectors) {
     if (!selectors || selectors.length === 0) return "";
     return `${selectors.join(",\n")} {\n  display: none !important;\n  visibility: hidden !important;\n  pointer-events: none !important;\n  opacity: 0 !important;\n}`;
+  }
+
+  function handleMouseOver(event) {
+    let el = event.target;
+    while (el && el.nodeType === 1) {
+      if (el.hasAttribute("title")) {
+        const text = el.getAttribute("title");
+        if (text && !el.hasAttribute(TITLE_ATTR)) {
+          el.setAttribute(TITLE_ATTR, text);
+        }
+        el.removeAttribute("title");
+      }
+      el = el.parentElement;
+    }
+  }
+
+  function restoreNativeTitles() {
+    document.querySelectorAll(`[${TITLE_ATTR}]`).forEach((el) => {
+      if (!el.hasAttribute("title")) {
+        el.setAttribute("title", el.getAttribute(TITLE_ATTR));
+      }
+      el.removeAttribute(TITLE_ATTR);
+    });
+  }
+
+  function setNativeTitleBlocker(enabled) {
+    if (enabled && !nativeTitleBlockerActive) {
+      document.addEventListener("mouseover", handleMouseOver, true);
+      document.addEventListener("pointerover", handleMouseOver, true);
+      nativeTitleBlockerActive = true;
+    } else if (!enabled && nativeTitleBlockerActive) {
+      document.removeEventListener("mouseover", handleMouseOver, true);
+      document.removeEventListener("pointerover", handleMouseOver, true);
+      nativeTitleBlockerActive = false;
+      restoreNativeTitles();
+    }
   }
 
   function applySettings(rawSettings) {
@@ -26,8 +65,11 @@
 
     if (selectors.length === 0) {
       if (existing) existing.remove();
+      setNativeTitleBlocker(false);
       return;
     }
+
+    setNativeTitleBlocker(true);
 
     const css = buildCss(selectors);
     if (existing) {
