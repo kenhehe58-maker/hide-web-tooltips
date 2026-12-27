@@ -29,6 +29,7 @@
 ## Technical Summary
 - Format: Chromium Manifest V3 extension (`extension/`), zero build step, zero external dependencies.
 - Permissions: `storage` (`chrome.storage.sync`) and `<all_urls>` content script that checks enabled domains first and performs zero network requests.
-- Built-in sites: Facebook (`facebook.com`, `web.facebook.com`), Messenger (`messenger.com`), YouTube (`youtube.com`), X/Twitter (`x.com`, `twitter.com`), Discord Web (`discord.com`).
+- Built-in sites: Facebook (`facebook.com`, `web.facebook.com`), Messenger (`messenger.com`), YouTube (`youtube.com`), X/Twitter (`x.com`, `twitter.com`), Discord Web (`discord.com`), Reddit (`reddit.com`), GitHub (`github.com`), Notion (`notion.so`, `notion.site`).
+- Global Safe Mode (`All websites`, enabled by default): hides `[role="tooltip"]`, Tippy.js, Material UI, Ant Design, Bootstrap 5, Chakra/Zag, GitHub Primer, Reddit tooltips, plus native HTML `title` and inline SVG `<title>` tooltips (restored when disabled).
 - Supports adding/removing custom domains dynamically from the Light/Dark popup UI.
 - License: MIT.

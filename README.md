@@ -30,12 +30,8 @@ When reacting quickly, this tooltip:
 
 ## Features
 
-- **Per-site toggles:** Turn tooltip hiding on or off individually for:
-  - Facebook (`facebook.com`, `web.facebook.com`)
-  - Messenger (`messenger.com`)
-  - YouTube (`youtube.com`)
-  - X / Twitter (`x.com`, `twitter.com`)
-  - Discord Web (`discord.com`)
+- **Per-site toggles & Global Safe Mode (`All websites`):** On by default for all websites using safe selectors for ARIA (`[role="tooltip"]`), Tippy.js, Material UI, Ant Design, Bootstrap 5, Chakra/Zag, GitHub Primer, and Reddit — plus dedicated controls for **Facebook (`facebook.com` incl. chat), Messenger (`messenger.com` only), YouTube, X/Twitter, Discord Web, Reddit, GitHub, and Notion**.
+- **Blocks native browser `title="..."` & inline SVG `<title>` tooltips:** Safely stashes and restores them when toggled off.
 - **Custom domains:** Add any website (e.g. `reddit.com`, `notion.so`) directly from the popup — no code editing required.
 - **Global master switch:** Pause or resume everywhere with one click.
 - **Instant updates:** Changes apply immediately to open tabs via `chrome.storage.sync` (no browser restart needed).

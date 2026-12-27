@@ -28,12 +28,8 @@ Khi dùng **Facebook Messenger** bản web hoặc app PWA trên máy tính:
 
 ## Tính năng chính
 
-- **Bật/Tắt riêng từng trang mặc định:**
-  - Facebook (`facebook.com`, `web.facebook.com`)
-  - Messenger (`messenger.com`)
-  - YouTube (`youtube.com`)
-  - X / Twitter (`x.com`, `twitter.com`)
-  - Discord Web (`discord.com`)
+- **Chế độ toàn cục (`All websites`) & Bật/Tắt riêng từng trang:** Mặc định bật cho mọi trang web với bộ rule an toàn (ARIA `[role="tooltip"]`, Tippy.js, Material UI, Ant Design, Bootstrap 5, Chakra/Zag, GitHub Primer, Reddit) cùng công tắc riêng cho **Facebook (`facebook.com` gồm cả chat), Messenger (chỉ `messenger.com`), YouTube, X/Twitter, Discord Web, Reddit, GitHub, Notion**.
+- **Chặn cả tooltip gốc trình duyệt (`title="..."`) & SVG `<title>`:** Tự dời tạm khi bật và khôi phục lại nguyên vẹn khi tắt.
 - **Tự thêm domain tùy ý:** Nhập tên miền bất kỳ (vd: `reddit.com`, `notion.so`) ngay trong popup — không cần sửa code.
 - **Công tắc tổng (Master switch):** Tạm tắt hoặc bật lại toàn bộ chỉ với 1 lần bấm.
 - **Áp dụng tức thì:** Lưu bằng `chrome.storage.sync` và cập nhật ngay lên các tab đang mở (không cần khởi động lại trình duyệt).
