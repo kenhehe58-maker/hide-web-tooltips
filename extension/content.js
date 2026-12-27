@@ -1,0 +1,61 @@
+(() => {
+  const STYLE_ID = "hide-web-tooltips-style";
+  const rules = globalThis.HWT_RULES;
+  if (!rules) return;
+
+  function buildCss(selectors) {
+    if (!selectors || selectors.length === 0) return "";
+    return `${selectors.join(",\n")} {\n  display: none !important;\n  visibility: hidden !important;\n  pointer-events: none !important;\n  opacity: 0 !important;\n}`;
+  }
+
+  function applySettings(rawSettings) {
+    const settings = {
+      ...rules.DEFAULT_SETTINGS,
+      ...(rawSettings || {}),
+      sites: {
+        ...rules.DEFAULT_SETTINGS.sites,
+        ...((rawSettings && rawSettings.sites) || {})
+      },
+      customDomains: Array.isArray(rawSettings && rawSettings.customDomains)
+        ? rawSettings.customDomains
+        : []
+    };
+
+    const selectors = rules.getSelectorsForHost(location.hostname, settings);
+    const existing = document.getElementById(STYLE_ID);
+
+    if (selectors.length === 0) {
+      if (existing) existing.remove();
+      return;
+    }
+
+    const css = buildCss(selectors);
+    if (existing) {
+      if (existing.textContent !== css) existing.textContent = css;
+      return;
+    }
+
+    const style = document.createElement("style");
+    style.id = STYLE_ID;
+    style.textContent = css;
+    (document.head || document.documentElement).appendChild(style);
+  }
+
+  function init() {
+    if (!chrome || !chrome.storage || !chrome.storage.sync) return;
+    chrome.storage.sync.get(rules.DEFAULT_SETTINGS, (items) => {
+      applySettings(items);
+    });
+
+    chrome.storage.onChanged.addListener((changes, areaName) => {
+      if (areaName !== "sync") return;
+      if (changes.masterEnabled || changes.sites || changes.customDomains) {
+        chrome.storage.sync.get(rules.DEFAULT_SETTINGS, (items) => {
+          applySettings(items);
+        });
+      }
+    });
+  }
+
+  init();
+})();

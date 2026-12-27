@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hide Web Tooltips</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            <line x1="4" y1="4" x2="20" y2="20"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1 class="title">Hide Web Tooltips</h1>
+          <p class="subtitle" id="status-text">5 sites active</p>
+        </div>
+      </div>
+      <label class="switch" title="Enable or disable on all sites">
+        <input type="checkbox" id="master-toggle" aria-label="Enable Hide Web Tooltips on all sites">
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <main class="content" id="controls">
+      <section class="section">
+        <h2 class="section-label">Built-in sites</h2>
+        <div class="card" id="site-list"></div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-label">Custom domains</h2>
+        <form class="add-form" id="add-domain-form" autocomplete="off">
+          <input
+            type="text"
+            id="domain-input"
+            class="input"
+            placeholder="example.com"
+            aria-label="Add custom domain"
+            spellcheck="false"
+          >
+          <button type="submit" class="btn-add" id="add-btn">Add</button>
+        </form>
+        <p class="error-text" id="domain-error" role="alert" hidden></p>
+        <div class="card" id="custom-list" hidden></div>
+        <p class="empty-text" id="custom-empty">No custom domains yet</p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Applies instantly to open tabs</span>
+      <span class="version">v1.0.0</span>
+    </footer>
+  </div>
+
+  <script src="rules.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
