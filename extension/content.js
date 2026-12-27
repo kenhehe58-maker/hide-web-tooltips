@@ -47,6 +47,14 @@
       applySettings(items);
     });
 
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", () => {
+        chrome.storage.sync.get(rules.DEFAULT_SETTINGS, (items) => {
+          applySettings(items);
+        });
+      }, { once: true });
+    }
+
     chrome.storage.onChanged.addListener((changes, areaName) => {
       if (areaName !== "sync") return;
       if (changes.masterEnabled || changes.sites || changes.customDomains) {

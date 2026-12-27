@@ -26,6 +26,8 @@
       selectors: [
         '[role="tooltip"]',
         "tp-yt-paper-tooltip",
+        "#tooltip.tp-yt-paper-tooltip",
+        "yt-tooltip",
         "yt-tooltip-view-model",
         "ytd-tooltip-renderer",
         ".ytp-tooltip",
