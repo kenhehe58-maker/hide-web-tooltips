@@ -28,6 +28,8 @@
         "tp-yt-paper-tooltip",
         "#tooltip.tp-yt-paper-tooltip",
         "yt-tooltip",
+        ".ytTooltipContainerHost",
+        ".ytTooltipContainerDefaultTooltipContent",
         "yt-tooltip-view-model",
         "ytd-tooltip-renderer",
         ".ytp-tooltip",
