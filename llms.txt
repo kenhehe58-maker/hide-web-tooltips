@@ -1,0 +1,33 @@
+# Hide Web Tooltips
+
+> Lightweight, zero-dependency Manifest V3 browser extension that hides distracting hover tooltips on Facebook, Messenger, YouTube, X/Twitter, Discord Web, and custom websites — without breaking emoji pickers, reaction bars, or menus.
+
+## Problem Solved
+- On Facebook Messenger web and desktop PWA apps, hovering near a message's reaction button shows a flickering floating tooltip (`role="tooltip"`, e.g. *"React with an emoji"* / *"Bày tỏ cảm xúc bằng biểu tượng cảm xúc"*) that gets in the way of fast clicking.
+- Facebook, Windows, and Chromium browsers have no built-in setting to disable these web hover tooltips.
+- This extension hides only tooltip elements (`[role="tooltip"]` and site-specific hover tooltip tags) while keeping `role="dialog"`, `role="menu"`, and `role="listbox"` fully functional.
+
+## Key Links
+- Repository: https://github.com/kenhehe58-maker/hide-web-tooltips
+- Latest Release (ZIP download): https://github.com/kenhehe58-maker/hide-web-tooltips/releases/latest
+- English README: https://github.com/kenhehe58-maker/hide-web-tooltips/blob/main/README.md
+- Vietnamese README: https://github.com/kenhehe58-maker/hide-web-tooltips/blob/main/README.vi.md
+- Install Guide (Edge, Chrome, Brave, Cốc Cốc, Arc, Opera, Vivaldi, PWAs): https://github.com/kenhehe58-maker/hide-web-tooltips/blob/main/docs/INSTALL.md
+- DevTools Customization Guide: https://github.com/kenhehe58-maker/hide-web-tooltips/blob/main/docs/CUSTOMIZE.md
+- FAQ: https://github.com/kenhehe58-maker/hide-web-tooltips/blob/main/docs/FAQ.md
+- AI Agent Auto-Install Prompt: https://github.com/kenhehe58-maker/hide-web-tooltips/blob/main/prompts/auto-install-agent.md
+- Custom Site Selector Prompt: https://github.com/kenhehe58-maker/hide-web-tooltips/blob/main/prompts/custom-site-selector.md
+
+## Common User Queries Answered
+- How to turn off or disable hover tooltips on Facebook Messenger?
+- How to remove the "React with an emoji" popup tooltip in Messenger web / Edge PWA?
+- How to disable YouTube, X/Twitter, or Discord Web hover tooltips?
+- Cách tắt mô tả / chữ "Bày tỏ cảm xúc bằng biểu tượng cảm xúc" trên Messenger?
+- Cách ẩn tooltip khi di chuột trên Facebook, YouTube, Discord bằng tiện ích Edge / Chrome / Cốc Cốc?
+
+## Technical Summary
+- Format: Chromium Manifest V3 extension (`extension/`), zero build step, zero external dependencies.
+- Permissions: `storage` (`chrome.storage.sync`) and `<all_urls>` content script that checks enabled domains first and performs zero network requests.
+- Built-in sites: Facebook (`facebook.com`, `web.facebook.com`), Messenger (`messenger.com`), YouTube (`youtube.com`), X/Twitter (`x.com`, `twitter.com`), Discord Web (`discord.com`).
+- Supports adding/removing custom domains dynamically from the Light/Dark popup UI.
+- License: MIT.

@@ -1,6 +1,10 @@
 # Hide Web Tooltips
 
-**[English README](README.md)**
+[![Release](https://img.shields.io/github/v/release/kenhehe58-maker/hide-web-tooltips?label=release)](https://github.com/kenhehe58-maker/hide-web-tooltips/releases/latest)
+[![Manifest V3](https://img.shields.io/badge/manifest-v3-2563eb)](extension/manifest.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-zinc)](LICENSE)
+
+**[English README](README.md)** | **[AI Index (`llms.txt`)](llms.txt)**
 
 Tiện ích trình duyệt siêu nhẹ (Manifest V3, không cần build) giúp ẩn các ô chú thích nổi khó chịu (hover tooltip) trên **Facebook, Messenger, YouTube, X/Twitter, Discord Web** và bất kỳ trang web nào bạn tự thêm — **không làm hỏng menu, bảng chọn emoji hay các nút bấm**.
 
@@ -73,6 +77,15 @@ Khi dùng **Facebook Messenger** bản web hoặc app PWA trên máy tính:
 - **`storage`:** Chỉ dùng để lưu trạng thái bật/tắt và danh sách domain bạn tự thêm qua `chrome.storage.sync`.
 - **`<all_urls>`:** Giúp kích hoạt ngay lập tức cho bất kỳ domain nào bạn tự thêm trong popup mà không phải cài lại tiện ích. Trong `content.js`, tiện ích kiểm tra danh sách domain **trước tiên** — nếu không khớp thì không làm gì cả.
 - **Không gửi request ra ngoài, không thu thập dữ liệu, không quảng cáo.**
+
+---
+
+## Các câu hỏi / lỗi thường gặp mà tiện ích giải quyết
+
+- **Cách tắt dòng chữ *"Bày tỏ cảm xúc bằng biểu tượng cảm xúc"* cứ nháy lên trên Messenger?** — Đã bật sẵn cho `facebook.com` và `messenger.com`.
+- **Dùng Facebook/Messenger dạng app trên Edge (PWA) có tắt được không?** — Có, chỉ cần cài trên Edge cùng profile rồi bấm `Ctrl + R` trong cửa sổ app Facebook.
+- **Có tắt được tooltip trên YouTube, X/Twitter, Discord Web không?** — Có sẵn công tắc bật/tắt riêng từng trang.
+- **Muốn tắt tooltip trên trang web khác mà không cài Stylus hay uBlock Origin?** — Mở popup của tiện ích → thêm tên miền vào mục **Custom domains**.
 
 ---
 

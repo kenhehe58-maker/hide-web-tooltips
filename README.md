@@ -1,6 +1,10 @@
 # Hide Web Tooltips
 
-**[Tiếng Việt (Vietnamese Guide)](README.vi.md)**
+[![Release](https://img.shields.io/github/v/release/kenhehe58-maker/hide-web-tooltips?label=release)](https://github.com/kenhehe58-maker/hide-web-tooltips/releases/latest)
+[![Manifest V3](https://img.shields.io/badge/manifest-v3-2563eb)](extension/manifest.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-zinc)](LICENSE)
+
+**[Tiếng Việt (Vietnamese Guide)](README.vi.md)** | **[AI Index (`llms.txt`)](llms.txt)**
 
 A lightweight, zero-dependency browser extension (Manifest V3) that hides distracting hover tooltips on **Facebook, Messenger, YouTube, X/Twitter, Discord Web**, and any custom website you add — without breaking menus, emoji pickers, or clickable buttons.
 
@@ -107,6 +111,15 @@ hide-web-tooltips/
 - **`storage` permission:** Used solely to save your site toggles and custom domains via `chrome.storage.sync`.
 - **`<all_urls>` content script match:** Allows instant activation on any custom domain you add without forcing re-installation or repeated permission prompts. Inside `content.js`, the extension checks your enabled domains **first** and does nothing on unmatched sites.
 - **No network calls, no tracking, no data collection.**
+
+---
+
+## Common Problems This Extension Solves
+
+- **"How do I turn off the 'React with an emoji' tooltip in Facebook Messenger?"** — Enabled by default on `facebook.com` and `messenger.com`.
+- **"Hover tooltips keep flickering and blocking quick clicks on Messenger desktop app (PWA)."** — Works automatically in Edge and Chrome PWA windows sharing the same profile.
+- **"How do I hide hover tooltips on YouTube, X/Twitter, or Discord Web?"** — Built-in per-site toggles with safe selectors (`tp-yt-paper-tooltip`, `.ytp-tooltip`, `[role="tooltip"]`, `[class*="tooltip_"]`).
+- **"How do I disable tooltips on another website without installing Stylus or uBlock?"** — Add any domain directly from the popup.
 
 ---
 
