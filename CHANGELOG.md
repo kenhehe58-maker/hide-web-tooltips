@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.2.0 (2026-12-27)
+
+- **Global Safe Mode (`All websites` toggle):** Enabled by default across all websites using safe, verified selectors for ARIA (`[role="tooltip"]`), Tippy.js, Material UI, Ant Design, Bootstrap 5, Chakra/Zag, GitHub Primer (`tool-tip`, `.tooltipped`), and Reddit (`faceplate-tooltip`).
+- **Explicit per-site overrides:** Turning off any built-in or custom site still turns it off even when `All websites` is ON.
+- **Inline SVG `<title>` suppression:** Clears SVG `<title>` on hover and restores it when disabled.
+- **Expanded built-in sites:** Added Reddit, GitHub, and Notion alongside Facebook, Messenger, YouTube, X/Twitter, and Discord Web (scrollable list keeps popup compact).
+
 ## v1.1.0 (2026-12-27)
 
 - **Redesigned Popup UI** (Graphite Light/Dark ramp, 4px grid, nested radius 12/8/6, `1px` hairlines, `:active` tactile feedback, compositor-only transitions).

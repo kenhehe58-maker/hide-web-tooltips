@@ -1,6 +1,7 @@
 (() => {
   const STYLE_ID = "hide-web-tooltips-style";
   const TITLE_ATTR = "data-hwt-title";
+  const SVG_TITLE_ATTR = "data-hwt-svg-title";
   const rules = globalThis.HWT_RULES;
   if (!rules) return;
 
@@ -21,6 +22,14 @@
         }
         el.removeAttribute("title");
       }
+      if (el.tagName && el.tagName.toLowerCase() === "svg") {
+        el.querySelectorAll("title").forEach((svgTitle) => {
+          if (svgTitle.textContent && !svgTitle.hasAttribute(SVG_TITLE_ATTR)) {
+            svgTitle.setAttribute(SVG_TITLE_ATTR, svgTitle.textContent);
+            svgTitle.textContent = "";
+          }
+        });
+      }
       el = el.parentElement;
     }
   }
@@ -31,6 +40,10 @@
         el.setAttribute("title", el.getAttribute(TITLE_ATTR));
       }
       el.removeAttribute(TITLE_ATTR);
+    });
+    document.querySelectorAll(`[${SVG_TITLE_ATTR}]`).forEach((svgTitle) => {
+      svgTitle.textContent = svgTitle.getAttribute(SVG_TITLE_ATTR);
+      svgTitle.removeAttribute(SVG_TITLE_ATTR);
     });
   }
 
@@ -113,7 +126,7 @@
 
     chrome.storage.onChanged.addListener((changes, areaName) => {
       if (areaName !== "sync" || !isContextValid()) return;
-      if (changes.masterEnabled || changes.sites || changes.customDomains) {
+      if (changes.masterEnabled || changes.allSites || changes.sites || changes.customDomains) {
         refreshFromStorage();
       }
     });

@@ -1,4 +1,22 @@
 (() => {
+  const GLOBAL_TOOLTIP_SELECTORS = [
+    '[role="tooltip"]',
+    ".tippy-box",
+    "[data-tippy-root]",
+    ".MuiTooltip-popper",
+    ".MuiTooltip-tooltip",
+    ".ant-tooltip",
+    ".bs-tooltip-top",
+    ".bs-tooltip-bottom",
+    ".bs-tooltip-start",
+    ".bs-tooltip-end",
+    '[data-scope="tooltip"][data-part="content"]',
+    "tool-tip",
+    ".tooltipped::before",
+    ".tooltipped::after",
+    "faceplate-tooltip"
+  ];
+
   const DEFAULT_SITES = [
     {
       id: "facebook",
@@ -47,7 +65,8 @@
       domains: ["x.com", "twitter.com"],
       enabled: true,
       selectors: [
-        '[role="tooltip"]'
+        '[role="tooltip"]',
+        '[data-testid="toolTip"]'
       ]
     },
     {
@@ -60,15 +79,49 @@
         '[role="tooltip"]',
         '[class*="tooltip_"]'
       ]
+    },
+    {
+      id: "reddit",
+      name: "Reddit",
+      hint: "reddit.com",
+      domains: ["reddit.com"],
+      enabled: true,
+      selectors: [
+        '[role="tooltip"]',
+        "faceplate-tooltip",
+        'div[id^="tooltip-"]'
+      ]
+    },
+    {
+      id: "github",
+      name: "GitHub",
+      hint: "github.com",
+      domains: ["github.com"],
+      enabled: true,
+      selectors: [
+        '[role="tooltip"]',
+        "tool-tip",
+        ".tooltipped::before",
+        ".tooltipped::after"
+      ]
+    },
+    {
+      id: "notion",
+      name: "Notion",
+      hint: "notion.so, notion.site",
+      domains: ["notion.so", "notion.site"],
+      enabled: true,
+      selectors: [
+        '[role="tooltip"]'
+      ]
     }
   ];
 
-  const DEFAULT_CUSTOM_SELECTORS = [
-    '[role="tooltip"]'
-  ];
+  const DEFAULT_CUSTOM_SELECTORS = GLOBAL_TOOLTIP_SELECTORS;
 
   const DEFAULT_SETTINGS = {
     masterEnabled: true,
+    allSites: true,
     sites: Object.fromEntries(DEFAULT_SITES.map((s) => [s.id, s.enabled])),
     customDomains: []
   };
@@ -93,14 +146,19 @@
   function getSelectorsForHost(hostname, settings) {
     if (!settings || !settings.masterEnabled) return [];
     const matched = new Set();
+    let explicitlyDisabled = false;
+    let explicitlyMatched = false;
 
     for (const site of DEFAULT_SITES) {
+      if (!site.domains.some((d) => hostMatchesDomain(hostname, d))) continue;
+      explicitlyMatched = true;
       const isEnabled =
         settings.sites && typeof settings.sites[site.id] === "boolean"
           ? settings.sites[site.id]
           : site.enabled;
-      if (!isEnabled) continue;
-      if (site.domains.some((d) => hostMatchesDomain(hostname, d))) {
+      if (!isEnabled) {
+        explicitlyDisabled = true;
+      } else {
         site.selectors.forEach((sel) => matched.add(sel));
       }
     }
@@ -111,16 +169,30 @@
     for (const entry of customList) {
       const domain = typeof entry === "string" ? entry : entry.domain;
       const enabled = typeof entry === "string" ? true : entry.enabled !== false;
-      if (!enabled || !domain) continue;
-      if (hostMatchesDomain(hostname, domain)) {
+      if (!domain || !hostMatchesDomain(hostname, domain)) continue;
+      explicitlyMatched = true;
+      if (!enabled) {
+        explicitlyDisabled = true;
+      } else {
         DEFAULT_CUSTOM_SELECTORS.forEach((sel) => matched.add(sel));
       }
+    }
+
+    if (explicitlyDisabled && matched.size === 0) {
+      return [];
+    }
+
+    if (settings.allSites === true && !explicitlyDisabled) {
+      GLOBAL_TOOLTIP_SELECTORS.forEach((sel) => matched.add(sel));
+    } else if (!explicitlyMatched && settings.allSites === true) {
+      GLOBAL_TOOLTIP_SELECTORS.forEach((sel) => matched.add(sel));
     }
 
     return Array.from(matched);
   }
 
   globalThis.HWT_RULES = {
+    GLOBAL_TOOLTIP_SELECTORS,
     DEFAULT_SITES,
     DEFAULT_CUSTOM_SELECTORS,
     DEFAULT_SETTINGS,

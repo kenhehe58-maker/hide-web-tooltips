@@ -187,6 +187,11 @@ body {
   overflow: hidden;
 }
 
+#site-list {
+  max-height: 220px;
+  overflow-y: auto;
+}
+
 .row {
   display: flex;
   align-items: center;

@@ -43,6 +43,19 @@
     </section>
 
     <main class="content" id="controls">
+      <div class="card">
+        <div class="row">
+          <div class="row-info">
+            <span class="row-name">All websites</span>
+            <span class="row-hint">Safe global rules + native title &amp; SVG</span>
+          </div>
+          <label class="switch" title="Apply safe global tooltip rules to all websites">
+            <input type="checkbox" id="all-sites-toggle" aria-label="Apply safe global rules to all websites">
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
       <section class="section">
         <h2 class="section-label">Built-in sites</h2>
         <div class="card" id="site-list"></div>
@@ -68,8 +81,8 @@
     </main>
 
     <footer class="footer">
-      <span id="footer-note">Blocks DOM and title tooltips</span>
-      <span class="version">v1.1.0</span>
+      <span id="footer-note">Blocks DOM, title &amp; SVG tooltips</span>
+      <span class="version">v1.2.0</span>
     </footer>
   </div>
 

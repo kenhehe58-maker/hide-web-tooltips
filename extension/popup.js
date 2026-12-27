@@ -3,6 +3,7 @@
   if (!rules) return;
 
   const masterToggle = document.getElementById("master-toggle");
+  const allSitesToggle = document.getElementById("all-sites-toggle");
   const statusText = document.getElementById("status-text");
   const controls = document.getElementById("controls");
   const siteList = document.getElementById("site-list");
@@ -21,6 +22,7 @@
   let activeTab = null;
   let state = {
     masterEnabled: true,
+    allSites: true,
     sites: { ...rules.DEFAULT_SETTINGS.sites },
     customDomains: []
   };
@@ -61,10 +63,13 @@
 
   function updateHeader() {
     masterToggle.checked = state.masterEnabled;
+    allSitesToggle.checked = state.allSites === true;
     controls.classList.toggle("disabled", !state.masterEnabled);
 
     if (!state.masterEnabled) {
       statusText.textContent = "Paused on all sites";
+    } else if (state.allSites === true) {
+      statusText.textContent = "Active on all websites";
     } else {
       const active = countActive();
       statusText.textContent =
@@ -236,6 +241,12 @@
     updateHeader();
   });
 
+  allSitesToggle.addEventListener("change", () => {
+    state.allSites = allSitesToggle.checked;
+    saveState();
+    updateHeader();
+  });
+
   addForm.addEventListener("submit", (e) => {
     e.preventDefault();
     const domain = rules.normalizeDomain(domainInput.value);
@@ -291,6 +302,8 @@
     state = {
       masterEnabled:
         typeof items.masterEnabled === "boolean" ? items.masterEnabled : true,
+      allSites:
+        typeof items.allSites === "boolean" ? items.allSites : true,
       sites: {
         ...rules.DEFAULT_SETTINGS.sites,
         ...(items.sites || {})

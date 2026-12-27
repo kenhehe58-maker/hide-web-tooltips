@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Hide Web Tooltips",
-  "version": "1.1.0",
-  "description": "Hide distracting hover tooltips and native browser title popups on Facebook, Messenger, YouTube, X/Twitter, Discord Web, and custom websites.",
+  "version": "1.2.0",
+  "description": "Hide distracting hover tooltips, UI-library tooltips, SVG titles, and native browser title popups across all websites.",
   "permissions": [
     "storage",
     "activeTab"
