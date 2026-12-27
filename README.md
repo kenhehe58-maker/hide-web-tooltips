@@ -8,6 +8,8 @@
 
 A lightweight, zero-dependency browser extension (Manifest V3) that hides distracting hover tooltips on **Facebook, Messenger, YouTube, X/Twitter, Discord Web**, and any custom website you add — without breaking menus, emoji pickers, or clickable buttons.
 
+![Before and after hiding Messenger hover tooltip](docs/images/hero-before-after.png)
+
 ---
 
 ## The Problem It Solves
@@ -39,6 +41,8 @@ When reacting quickly, this tooltip:
 - **Instant updates:** Changes apply immediately to open tabs via `chrome.storage.sync` (no browser restart needed).
 - **Zero telemetry & zero build step:** Pure HTML/CSS/JS. No external requests, no analytics, no bundlers.
 - **Light & Dark UI:** Automatically matches your system theme (`prefers-color-scheme`).
+
+![Hide Web Tooltips popup in Light and Dark themes](docs/images/06-popup-preview.png)
 
 ---
 
@@ -72,6 +76,7 @@ When reacting quickly, this tooltip:
 | [docs/CUSTOMIZE.md](docs/CUSTOMIZE.md) | How to inspect tooltips in DevTools & add custom selectors |
 | [docs/FAQ.md](docs/FAQ.md) | Safety, permissions, PWAs, troubleshooting & uninstalling |
 | [prompts/README.md](prompts/README.md) | Ready-to-use AI prompts for auto-installing, customizing & extending |
+| [skills/hide-web-tooltips/SKILL.md](skills/hide-web-tooltips/SKILL.md) | Reusable AI agent skill (`SKILL.md`) for Claude Code, Antigravity & Cursor |
 
 ---
 

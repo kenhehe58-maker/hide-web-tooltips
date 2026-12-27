@@ -17,6 +17,7 @@
 - FAQ: https://github.com/kenhehe58-maker/hide-web-tooltips/blob/main/docs/FAQ.md
 - AI Agent Auto-Install Prompt: https://github.com/kenhehe58-maker/hide-web-tooltips/blob/main/prompts/auto-install-agent.md
 - Custom Site Selector Prompt: https://github.com/kenhehe58-maker/hide-web-tooltips/blob/main/prompts/custom-site-selector.md
+- Reusable Agent Skill (`SKILL.md`): https://github.com/kenhehe58-maker/hide-web-tooltips/blob/main/skills/hide-web-tooltips/SKILL.md
 
 ## Common User Queries Answered
 - How to turn off or disable hover tooltips on Facebook Messenger?

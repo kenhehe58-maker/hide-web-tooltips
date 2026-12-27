@@ -6,6 +6,24 @@ First, get the extension files:
    > **Important:** Do **not** delete or rename this folder after installing, or the browser will lose the extension.
 3. Inside that folder, you will load the **`extension`** subfolder (the folder that contains `manifest.json`).
 
+![Step 1: Download and extract the release ZIP](images/01-extract-zip.png)
+
+---
+
+## Visual Walkthrough (Chromium Browsers)
+
+### Step 2: Open Extensions Page & Turn On Developer Mode
+![Step 2: Open edge://extensions and enable Developer mode](images/02-enable-dev-mode.png)
+
+### Step 3: Click Load Unpacked
+![Step 3: Click Load unpacked](images/03-load-unpacked.png)
+
+### Step 4: Select the `extension` Folder
+![Step 4: Select the extension folder and confirm](images/04-select-folder.png)
+
+### Step 5: Verify Enabled & Reload Tabs
+![Step 5: Verify enabled and reload open tabs](images/05-verify-enabled.png)
+
 ---
 
 ## 1. Microsoft Edge (Windows & macOS)

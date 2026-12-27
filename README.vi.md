@@ -8,6 +8,8 @@
 
 Tiện ích trình duyệt siêu nhẹ (Manifest V3, không cần build) giúp ẩn các ô chú thích nổi khó chịu (hover tooltip) trên **Facebook, Messenger, YouTube, X/Twitter, Discord Web** và bất kỳ trang web nào bạn tự thêm — **không làm hỏng menu, bảng chọn emoji hay các nút bấm**.
 
+![So sánh trước và sau khi ẩn tooltip trên Messenger](docs/images/hero-before-after.png)
+
 ---
 
 ## Vấn đề mà tiện ích này giải quyết
@@ -37,6 +39,8 @@ Khi dùng **Facebook Messenger** bản web hoặc app PWA trên máy tính:
 - **Áp dụng tức thì:** Lưu bằng `chrome.storage.sync` và cập nhật ngay lên các tab đang mở (không cần khởi động lại trình duyệt).
 - **Không theo dõi, không cần cài thư viện:** Thuần HTML/CSS/JS, không gửi dữ liệu đi đâu.
 - **Tự động theo giao diện Sáng / Tối:** Khớp màu nền hệ thống (`prefers-color-scheme`).
+
+![Giao diện popup Hide Web Tooltips sáng và tối](docs/images/06-popup-preview.png)
 
 ---
 
@@ -69,6 +73,7 @@ Khi dùng **Facebook Messenger** bản web hoặc app PWA trên máy tính:
 | [docs/CUSTOMIZE.md](docs/CUSTOMIZE.md) | Cách dùng DevTools soi selector tooltip & tự thêm rule cho web bất kỳ |
 | [docs/FAQ.md](docs/FAQ.md) | Câu hỏi thường gặp (độ an toàn, quyền truy cập, khắc phục lỗi, cách gỡ) |
 | [prompts/README.md](prompts/README.md) | Bộ prompt copy-paste để nhờ AI tự cài đặt, tùy biến selector và mở rộng tính năng |
+| [skills/hide-web-tooltips/SKILL.md](skills/hide-web-tooltips/SKILL.md) | Skill tái sử dụng (`SKILL.md`) cho Claude Code, Antigravity & Cursor |
 
 ---
 
